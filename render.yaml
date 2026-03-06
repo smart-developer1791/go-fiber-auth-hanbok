@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-fiber-auth-hanbok
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init hanbok-auth
+      fi
+      go mod tidy
+      go build -o hanbok-auth .
+    startCommand: ./hanbok-auth
